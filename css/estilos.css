@@ -230,6 +230,27 @@ nav a:hover{
 }
 
 /*======================================
+    ESTADISTICAS - HOVER
+=======================================*/
+
+.estadisticas .dato{
+    transition:.4s ease;
+    cursor:default;
+}
+
+.estadisticas .dato:hover{
+    transform:translateY(-10px) scale(1.08);
+}
+
+.estadisticas .dato h2{
+    transition:.4s ease;
+}
+
+.estadisticas .dato:hover h2{
+    color:#ffd43b;
+}
+
+/*======================================
     TESTIMONIOS
 =======================================*/
 
@@ -423,4 +444,98 @@ ICONOS
 }
 
 
+.estadisticas .dato:hover h2{
+    color:#20c997;
+}
 
+
+.card:hover .icono{
+
+    color:#20c997;
+
+    transform:rotate(8deg) scale(1.1);
+
+}
+
+
+.estadisticas .dato:hover h2{
+    color:#20c997;
+}
+
+/*======================================
+    RESPONSIVE EXTRA - CELULARES
+=======================================*/
+
+html, body{
+    overflow-x:hidden;
+}
+
+@media(max-width:768px){
+
+.estadisticas h2{
+    font-size:36px;
+}
+
+}
+
+@media(max-width:480px){
+
+.hero-imagen img,
+.nosotros img{
+    width:100%;
+    height:auto;
+}
+
+}
+
+@media(max-width:380px){
+
+.hero-texto h2{
+    font-size:24px;
+}
+
+.beneficios h2,
+.testimonios h2,
+.nosotros h2,
+.cta h2{
+    font-size:26px;
+}
+
+.estadisticas h2{
+    font-size:32px;
+}
+
+.contenedor{
+    width:95%;
+}
+
+.hero,
+.beneficios,
+.nosotros,
+.testimonios{
+    width:95%;
+}
+
+nav ul{
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+}
+
+.boton{
+    padding:12px 25px;
+    font-size:14px;
+}
+
+}
+
+
+.logo{
+    display:flex;
+    align-items:center;
+}
+
+.logo img{
+    height:45px;
+    width:auto;
+}
