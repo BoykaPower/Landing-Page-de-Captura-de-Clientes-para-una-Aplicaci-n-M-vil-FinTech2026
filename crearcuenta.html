@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="css/estilos.css">
+
+<title>Crear Cuenta - FinPay</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#003366,#0077b6);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+
+.container{
+
+    width:420px;
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,.3);
+
+}
+
+
+.logo{
+
+    text-align:center;
+    margin-bottom:20px;
+
+}
+
+
+.logo h1{
+
+    color:#003366;
+    font-size:32px;
+
+}
+
+
+.logo p{
+
+    color:#777;
+    margin-top:5px;
+
+}
+
+
+
+.form-group{
+
+    margin-bottom:15px;
+
+}
+
+
+label{
+
+    display:block;
+    font-weight:600;
+    margin-bottom:6px;
+    color:#333;
+
+}
+
+
+input{
+
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    outline:none;
+    font-size:15px;
+
+}
+
+
+input:focus{
+
+    border-color:#0077b6;
+    box-shadow:0 0 5px #0077b6;
+
+}
+
+
+
+.password{
+
+    position:relative;
+
+}
+
+
+.password span{
+
+    position:absolute;
+    right:15px;
+    top:12px;
+    cursor:pointer;
+}
+
+
+
+.terminos{
+
+    display:flex;
+    gap:8px;
+    align-items:center;
+    font-size:14px;
+    margin:15px 0;
+
+}
+
+
+button{
+
+    width:100%;
+    padding:14px;
+    border:none;
+    background:#0077b6;
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+
+}
+
+
+button:hover{
+
+    background:#003366;
+
+}
+
+
+
+.login{
+
+    text-align:center;
+    margin-top:20px;
+
+}
+
+
+.login a{
+
+    color:#0077b6;
+    text-decoration:none;
+    font-weight:bold;
+
+}
+
+
+#mensaje{
+
+    text-align:center;
+    margin-top:15px;
+    font-weight:bold;
+
+}
+
+@media(max-width:500px){
+
+.container{
+
+    width:90%;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<a href="index.html" class="volver">← Volver al inicio</a>
+
+<div class="logo">
+
+<h1>🏦 Fin Pay</h1>
+
+<p>Crea tu cuenta bancaria digital</p>
+
+</div>
+
+<form id="registroForm">
+
+<div class="form-group">
+
+<label>Nombres completos</label>
+
+<input type="text" id="nombre" placeholder="Ejemplo: Juan Pérez">
+
+</div>
+
+<div class="form-group">
+
+<label>DNI</label>
+
+<input type="number" id="dni" placeholder="Ingrese su DNI">
+
+</div>
+
+<div class="form-group">
+
+<label>Correo electrónico</label>
+
+<input type="email" id="correo" placeholder="correo@gmail.com">
+
+</div>
+
+<div class="form-group">
+
+<label>Número celular</label>
+
+<input type="tel" id="celular" placeholder="999999999">
+
+</div>
+
+<div class="form-group password">
+
+<label>Contraseña</label>
+
+<input type="password" id="password" placeholder="Crear contraseña">
+
+<span onclick="mostrarPassword()">👁️</span>
+
+</div>
+
+<div class="form-group">
+
+<label>Confirmar contraseña</label>
+
+<input type="password" id="confirmar" placeholder="Repita contraseña">
+
+</div>
+
+<div class="terminos">
+
+<input type="checkbox" id="check">
+
+<label>Acepto los términos y condiciones</label>
+
+</div>
+
+<button type="submit">
+
+Crear Cuenta
+
+</button>
+
+<p id="mensaje"></p>
+
+</form>
+
+<div class="login">
+
+¿Ya tienes una cuenta?
+
+<a href="#">Ingresar</a>
+
+</div>
+
+</div>
+
+<script>
+
+function mostrarPassword(){
+
+let pass=document.getElementById("password");
+
+
+if(pass.type==="password"){
+
+pass.type="text";
+
+}else{
+
+pass.type="password";
+
+}
+
+}
+
+document.getElementById("registroForm")
+.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let nombre=document.getElementById("nombre").value;
+
+let dni=document.getElementById("dni").value;
+
+let correo=document.getElementById("correo").value;
+
+let celular=document.getElementById("celular").value;
+
+let pass=document.getElementById("password").value;
+
+let confirmar=document.getElementById("confirmar").value;
+
+let check=document.getElementById("check").checked;
+
+
+let mensaje=document.getElementById("mensaje");
+
+if(nombre=="" || dni=="" || correo=="" || celular=="" || pass==""){
+
+
+mensaje.style.color="red";
+
+mensaje.innerHTML="⚠ Complete todos los campos";
+
+
+return;
+
+}
+
+if(pass.length < 6){
+
+mensaje.style.color="red";
+
+mensaje.innerHTML="⚠ La contraseña debe tener mínimo 6 caracteres";
+
+return;
+
+}
+
+if(pass !== confirmar){
+
+mensaje.style.color="red";
+
+mensaje.innerHTML="⚠ Las contraseñas no coinciden";
+
+return;
+
+}
+
+if(!check){
+
+mensaje.style.color="red";
+
+mensaje.innerHTML="⚠ Debe aceptar los términos";
+
+return;
+
+}
+
+mensaje.style.color="green";
+
+mensaje.innerHTML="✅ Cuenta creada correctamente";
+
+});
+
+</script>
+
+
+</body>
+
+</html>
