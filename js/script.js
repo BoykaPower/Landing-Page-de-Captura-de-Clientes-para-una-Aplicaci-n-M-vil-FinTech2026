@@ -76,3 +76,72 @@ botones.forEach(boton => {
     });
 
 });
+
+
+
+function mostrarPassword(){
+
+    let pass = document.getElementById("password");
+
+    if(pass.type === "password"){
+
+        pass.type = "text";
+
+    }else{
+
+        pass.type = "password";
+
+    }
+
+}
+
+document.getElementById("registroForm").addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    let nombre = document.getElementById("nombre").value;
+    let dni = document.getElementById("dni").value;
+    let correo = document.getElementById("correo").value;
+    let celular = document.getElementById("celular").value;
+    let pass = document.getElementById("password").value;
+    let confirmar = document.getElementById("confirmar").value;
+    let check = document.getElementById("check").checked;
+
+    let mensaje = document.getElementById("mensaje");
+
+    if(nombre=="" || dni=="" || correo=="" || celular=="" || pass==""){
+
+        mensaje.style.color="red";
+        mensaje.innerHTML="⚠ Complete todos los campos";
+        return;
+
+    }
+
+    if(pass.length < 6){
+
+        mensaje.style.color="red";
+        mensaje.innerHTML="⚠ La contraseña debe tener mínimo 6 caracteres";
+        return;
+
+    }
+
+    if(pass !== confirmar){
+
+        mensaje.style.color="red";
+        mensaje.innerHTML="⚠ Las contraseñas no coinciden";
+        return;
+
+    }
+
+    if(!check){
+
+        mensaje.style.color="red";
+        mensaje.innerHTML="⚠ Debe aceptar los términos";
+        return;
+
+    }
+
+    mensaje.style.color="green";
+    mensaje.innerHTML="✅ Cuenta creada correctamente";
+
+});
