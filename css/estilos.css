@@ -6,14 +6,18 @@
     margin:0;
     padding:0;
     box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
 }
 
 html{
     scroll-behavior:smooth;
 }
 
+html, body{
+    overflow-x:hidden;
+}
+
 body{
-    font-family:Arial, Helvetica, sans-serif;
     background:#f5f7fb;
     color:#333;
     line-height:1.6;
@@ -56,8 +60,37 @@ header{
 }
 
 .logo{
+    display:flex;
+    align-items:center;
     font-size:30px;
     font-weight:bold;
+}
+
+.logo img{
+    height:45px;
+    width:auto;
+}
+
+/* Variante de logo centrado (usada en páginas tipo "crear cuenta") */
+.logo.logo-centrado{
+    flex-direction:column;
+    text-align:center;
+    gap:8px;
+    padding:20px 0;
+}
+
+.logo.logo-centrado h1{
+    font-size:2rem;
+    margin:0;
+    color:#1a1a2e;
+}
+
+.logo.logo-centrado p{
+    font-size:1rem;
+    color:#555;
+    margin:0;
+    max-width:280px;
+    line-height:1.4;
 }
 
 nav ul{
@@ -73,6 +106,20 @@ nav a{
 
 nav a:hover{
     color:#ffd43b;
+}
+
+.boton-nav{
+    background:white;
+    color:#0d6efd;
+    padding:10px 22px;
+    border-radius:8px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.boton-nav:hover{
+    background:#ffd43b;
+    color:#084298;
 }
 
 /*======================================
@@ -180,6 +227,22 @@ nav a:hover{
 }
 
 /*======================================
+    ICONOS
+=======================================*/
+
+.icono{
+    font-size:70px;
+    color:#0d6efd;
+    margin-bottom:25px;
+    transition:.4s;
+}
+
+.card:hover .icono{
+    color:#20c997;
+    transform:rotate(8deg) scale(1.1);
+}
+
+/*======================================
     NOSOTROS
 =======================================*/
 
@@ -229,10 +292,6 @@ nav a:hover{
     font-size:18px;
 }
 
-/*======================================
-    ESTADISTICAS - HOVER
-=======================================*/
-
 .estadisticas .dato{
     transition:.4s ease;
     cursor:default;
@@ -247,7 +306,7 @@ nav a:hover{
 }
 
 .estadisticas .dato:hover h2{
-    color:#ffd43b;
+    color:#20c997;
 }
 
 /*======================================
@@ -327,235 +386,10 @@ footer{
 }
 
 /*======================================
-    RESPONSIVE
+    VOLVER (link de regreso)
 =======================================*/
-
-@media(max-width:992px){
-
-.hero{
-    flex-direction:column;
-    text-align:center;
-}
-
-.nosotros{
-    flex-direction:column;
-    text-align:center;
-}
-
-.tarjetas{
-    flex-direction:column;
-}
-
-.opiniones{
-    flex-direction:column;
-}
-
-.estadisticas{
-    flex-direction:column;
-    gap:35px;
-}
-
-nav ul{
-    gap:15px;
-}
-
-.hero-texto h2{
-    font-size:40px;
-}
-
-}
-
-@media(max-width:768px){
-
-.logo{
-    font-size:24px;
-}
-
-.contenedor{
-    flex-direction:column;
-    gap:15px;
-}
-
-.hero{
-    padding:50px 0;
-}
-
-.hero-texto h2{
-    font-size:32px;
-}
-
-.hero-texto p{
-    font-size:16px;
-}
-
-.beneficios h2,
-.testimonios h2,
-.nosotros h2,
-.cta h2{
-    font-size:30px;
-}
-
-.boton{
-    width:100%;
-    text-align:center;
-}
-
-}
-
-@media(max-width:480px){
-
-.hero-texto h2{
-    font-size:28px;
-}
-
-.logo{
-    font-size:22px;
-}
-
-.card,
-.cliente{
-    padding:20px;
-}
-
-}
-
-/*==============================
-ICONOS
-===============================*/
-
-.icono{
-
-    font-size:70px;
-
-    color:#0d6efd;
-
-    margin-bottom:25px;
-
-    transition:.4s;
-
-}
-
-.card:hover .icono{
-
-    color:#20c997;
-
-    transform:rotate(8deg) scale(1.1);
-
-}
-
-
-.estadisticas .dato:hover h2{
-    color:#20c997;
-}
-
-
-.card:hover .icono{
-
-    color:#20c997;
-
-    transform:rotate(8deg) scale(1.1);
-
-}
-
-
-.estadisticas .dato:hover h2{
-    color:#20c997;
-}
-
-/*======================================
-    RESPONSIVE EXTRA - CELULARES
-=======================================*/
-
-html, body{
-    overflow-x:hidden;
-}
-
-@media(max-width:768px){
-
-.estadisticas h2{
-    font-size:36px;
-}
-
-}
-
-@media(max-width:480px){
-
-.hero-imagen img,
-.nosotros img{
-    width:100%;
-    height:auto;
-}
-
-}
-
-@media(max-width:380px){
-
-.hero-texto h2{
-    font-size:24px;
-}
-
-.beneficios h2,
-.testimonios h2,
-.nosotros h2,
-.cta h2{
-    font-size:26px;
-}
-
-.estadisticas h2{
-    font-size:32px;
-}
-
-.contenedor{
-    width:95%;
-}
-
-.hero,
-.beneficios,
-.nosotros,
-.testimonios{
-    width:95%;
-}
-
-nav ul{
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:10px;
-}
-
-.boton{
-    padding:12px 25px;
-    font-size:14px;
-}
-
-}
-
-
-.logo{
-    display:flex;
-    align-items:center;
-}
-
-.logo img{
-    height:45px;
-    width:auto;
-}
-
-.boton-nav{
-    background:white;
-    color:#0d6efd;
-    padding:10px 22px;
-    border-radius:8px;
-    font-weight:bold;
-    transition:.3s;
-}
-
-.boton-nav:hover{
-    background:#ffd43b;
-    color:#084298;
-}
 
 .volver{
-
     display:inline-block;
     color:#0077b6;
     text-decoration:none;
@@ -563,12 +397,153 @@ nav ul{
     font-size:14px;
     margin-bottom:15px;
     transition:.3s;
-
 }
 
 .volver:hover{
-
     color:#003366;
     text-decoration:underline;
+}
+
+/*======================================
+    RESPONSIVE
+=======================================*/
+
+@media(max-width:992px){
+
+    .hero{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .nosotros{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .tarjetas{
+        flex-direction:column;
+    }
+
+    .opiniones{
+        flex-direction:column;
+    }
+
+    .estadisticas{
+        flex-direction:column;
+        gap:35px;
+    }
+
+    nav ul{
+        gap:15px;
+    }
+
+    .hero-texto h2{
+        font-size:40px;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .logo{
+        font-size:24px;
+    }
+
+    .contenedor{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .hero{
+        padding:50px 0;
+    }
+
+    .hero-texto h2{
+        font-size:32px;
+    }
+
+    .hero-texto p{
+        font-size:16px;
+    }
+
+    .beneficios h2,
+    .testimonios h2,
+    .nosotros h2,
+    .cta h2{
+        font-size:30px;
+    }
+
+    .boton{
+        width:100%;
+        text-align:center;
+    }
+
+    .estadisticas h2{
+        font-size:36px;
+    }
+
+}
+
+@media(max-width:480px){
+
+    .hero-texto h2{
+        font-size:28px;
+    }
+
+    .logo{
+        font-size:22px;
+    }
+
+    .card,
+    .cliente{
+        padding:20px;
+    }
+
+    .hero-imagen img,
+    .nosotros img{
+        width:100%;
+        height:auto;
+    }
+
+}
+
+@media(max-width:380px){
+
+    .hero-texto h2{
+        font-size:24px;
+    }
+
+    .beneficios h2,
+    .testimonios h2,
+    .nosotros h2,
+    .cta h2{
+        font-size:26px;
+    }
+
+    .estadisticas h2{
+        font-size:32px;
+    }
+
+    .contenedor{
+        width:95%;
+    }
+
+    .hero,
+    .beneficios,
+    .nosotros,
+    .testimonios{
+        width:95%;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:10px;
+    }
+
+    .boton{
+        padding:12px 25px;
+        font-size:14px;
+    }
 
 }

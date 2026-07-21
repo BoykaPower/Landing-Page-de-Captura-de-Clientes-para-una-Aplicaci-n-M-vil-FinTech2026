@@ -1,0 +1,360 @@
+/*======================================
+    CREAR CUENTA - FINPAY
+=======================================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+html{
+    -webkit-text-size-adjust:100%;
+}
+
+html, body{
+    overflow-x:hidden;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#003366,#0077b6);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.container{
+    width:420px;
+    max-width:100%;
+    background:#fff;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,.3);
+}
+
+/*======================================
+    LOGO
+=======================================*/
+
+.logo{
+    text-align:center;
+    margin:20px 0 30px;
+}
+
+.logo h1{
+    color:#003366;
+    font-size:38px;
+    font-weight:700;
+    letter-spacing:1px;
+    margin-bottom:12px;
+}
+
+.logo p{
+    width:90%;
+    max-width:320px;
+    margin:0 auto;
+    color:#666;
+    font-size:16px;
+    line-height:1.6;
+    font-weight:400;
+}
+
+/*======================================
+    FORMULARIO
+=======================================*/
+
+.form-group{
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    font-weight:600;
+    margin-bottom:6px;
+    color:#333;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    outline:none;
+    font-size:16px;
+    transition:.3s;
+}
+
+input:focus{
+    border-color:#0077b6;
+    box-shadow:0 0 5px rgba(0,119,182,.5);
+}
+
+/*======================================
+    CONTRASEÑA
+=======================================*/
+
+.password{
+    position:relative;
+}
+
+.password span{
+    position:absolute;
+    right:15px;
+    top:40px;
+    cursor:pointer;
+    user-select:none;
+    font-size:18px;
+}
+
+/*======================================
+    TÉRMINOS
+=======================================*/
+
+.terminos{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin:15px 0;
+    font-size:14px;
+}
+
+.terminos input{
+    width:auto;
+}
+
+.terminos label{
+    margin:0;
+    font-weight:normal;
+}
+
+/*======================================
+    BOTÓN
+=======================================*/
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    background:#0077b6;
+    color:#fff;
+    font-size:17px;
+    font-weight:bold;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#003366;
+}
+
+/*======================================
+    MENSAJES
+=======================================*/
+
+#mensaje{
+    text-align:center;
+    margin-top:15px;
+    font-weight:bold;
+}
+
+/*======================================
+    LOGIN
+=======================================*/
+
+.login{
+    text-align:center;
+    margin-top:20px;
+}
+
+.login a{
+    color:#0077b6;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.login a:hover{
+    text-decoration:underline;
+}
+
+/*======================================
+    VOLVER (link de regreso)
+=======================================*/
+
+.volver{
+    display:inline-block;
+    color:#0077b6;
+    text-decoration:none;
+    font-weight:600;
+    font-size:14px;
+    margin-bottom:15px;
+    transition:.3s;
+}
+
+.volver:hover{
+    color:#003366;
+    text-decoration:underline;
+}
+
+/*======================================
+    RESPONSIVE - TABLETS (iPad, Android tablets)
+=======================================*/
+
+@media(max-width:992px){
+
+    .container{
+        width:480px;
+    }
+
+}
+
+@media(max-width:768px){
+
+    body{
+        padding:15px;
+    }
+
+    .container{
+        width:100%;
+        max-width:420px;
+        padding:30px;
+    }
+
+    .logo h1{
+        font-size:32px;
+    }
+
+}
+
+/*======================================
+    RESPONSIVE - CELULARES GRANDES
+    (iPhone Pro Max, Android grandes)
+=======================================*/
+
+@media(max-width:500px){
+
+    .container{
+        width:90%;
+        padding:25px;
+    }
+
+    .logo h1{
+        font-size:28px;
+    }
+
+    .logo p{
+        font-size:14px;
+    }
+
+    button{
+        font-size:16px;
+    }
+
+}
+
+/*======================================
+    RESPONSIVE - CELULARES MEDIANOS
+    (iPhone estándar, Android medianos)
+=======================================*/
+
+@media(max-width:400px){
+
+    .container{
+        width:94%;
+        padding:22px;
+        border-radius:16px;
+    }
+
+    .logo{
+        margin:15px 0 22px;
+    }
+
+    .logo h1{
+        font-size:25px;
+    }
+
+    .logo p{
+        font-size:13px;
+    }
+
+    label{
+        font-size:14px;
+    }
+
+    input{
+        padding:11px;
+        font-size:15px;
+    }
+
+    button{
+        padding:12px;
+        font-size:15px;
+    }
+
+    .terminos{
+        font-size:12.5px;
+    }
+
+}
+
+/*======================================
+    RESPONSIVE - CELULARES PEQUEÑOS
+    (iPhone SE, gama baja Android)
+=======================================*/
+
+@media(max-width:340px){
+
+    .container{
+        width:96%;
+        padding:18px;
+    }
+
+    .logo h1{
+        font-size:22px;
+    }
+
+    .logo p{
+        font-size:12px;
+    }
+
+    .password span{
+        top:37px;
+        font-size:16px;
+    }
+
+}
+
+/*======================================
+    RESPONSIVE - ORIENTACIÓN HORIZONTAL
+    (celulares en modo landscape)
+=======================================*/
+
+@media(max-height:500px) and (orientation:landscape){
+
+    body{
+        align-items:flex-start;
+        padding:10px;
+    }
+
+    .container{
+        margin:10px auto;
+        padding:20px;
+    }
+
+    .logo{
+        margin:10px 0 15px;
+    }
+
+    .logo h1{
+        font-size:26px;
+        margin-bottom:6px;
+    }
+
+    .form-group{
+        margin-bottom:10px;
+    }
+
+}
